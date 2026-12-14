@@ -3,6 +3,7 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 import "Store.js" as Store
@@ -110,7 +111,7 @@ Panel {
   // ---- Presentation helpers ----------------------------------------------
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
   readonly property color mutedForeground: Qt.darker(barForeground, 1.5)
-  readonly property color urgentForeground: bar ? bar.urgent : Color.urgent
+  readonly property color urgentForeground: bar ? bar.urgent : Commons.Color.urgent
   property string themeGreen: ""
   property string themeRed: ""
   readonly property color upColor: themeGreen !== "" ? themeGreen : "#5fbf6f"
@@ -630,7 +631,7 @@ Panel {
 
   FileView {
     id: themeColors
-    path: Color.currentThemePath + "/colors.toml"
+    path: Commons.Color.currentThemePath + "/colors.toml"
     watchChanges: true
     printErrors: false
     onFileChanged: reload()
@@ -1014,8 +1015,8 @@ Panel {
                       height: Style.space(50)
                       radius: Style.cornerRadius
                       color: tickerRow.selected
-                        ? Style.selectedFillFor(root.barForeground, Color.accent)
-                        : (rowMouse.containsMouse ? Style.hoverFillFor(root.barForeground, Color.accent) : "transparent")
+                        ? Style.selectedFillFor(root.barForeground, Commons.Color.accent)
+                        : (rowMouse.containsMouse ? Style.hoverFillFor(root.barForeground, Commons.Color.accent) : "transparent")
 
                       MouseArea {
                         id: rowMouse
@@ -1184,7 +1185,7 @@ Panel {
                       height: Style.space(44)
                       radius: Style.cornerRadius
                       color: resultMouse.containsMouse
-                        ? Style.hoverFillFor(root.barForeground, Color.accent) : "transparent"
+                        ? Style.hoverFillFor(root.barForeground, Commons.Color.accent) : "transparent"
 
                       Column {
                         anchors.left: parent.left
@@ -1537,7 +1538,7 @@ Panel {
                     x: Style.space(8); y: Style.space(8)
                     width: Math.min(parent.width - Style.space(16), selectionText.implicitWidth + Style.space(16))
                     height: selectionText.implicitHeight + Style.space(12)
-                    color: Color.background
+                    color: Commons.Color.background
                     radius: Style.space(4)
                     border.color: chartFrame.selectionColor
                     Text {
