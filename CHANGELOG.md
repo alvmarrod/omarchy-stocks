@@ -2,6 +2,17 @@
 
 All notable changes to this plugin are documented here.
 
+## [1.3.0] - 2026-12-14
+
+### Fixed
+
+- Qualify every `Color` singleton reference as `Commons.Color` in `BarWidget.qml` and `Panel.qml`, so Qt 6.12's own `QtQuick.Color` type cannot shadow it on Omarchy 4.5 / 4.6+.
+- Give the detail pane's price column its own id, resolving the duplicate `priceColumn` id qmllint reports in `Panel.qml`.
+
+### Changed
+
+- The manifest declares `centerEnd` instead of `center`, naming the bar section Omarchy already places the widget in beside the clock.
+
 ## [1.2.2] - 2026-11-07
 
 ### Fixed
