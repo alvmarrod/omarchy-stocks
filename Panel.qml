@@ -1325,12 +1325,12 @@ Panel {
                 // Header: name on the left, price and day change on the right.
                 Item {
                   width: parent.width
-                  height: Math.max(nameColumn.implicitHeight, priceColumn.implicitHeight)
+                  height: Math.max(nameColumn.implicitHeight, detailPriceColumn.implicitHeight)
 
                   Column {
                     id: nameColumn
                     anchors.left: parent.left
-                    anchors.right: priceColumn.left
+                    anchors.right: detailPriceColumn.left
                     anchors.rightMargin: Style.space(10)
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: Style.space(2)
@@ -1362,7 +1362,7 @@ Panel {
                   }
 
                   Column {
-                    id: priceColumn
+                    id: detailPriceColumn
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: 0
