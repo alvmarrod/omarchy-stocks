@@ -17,6 +17,6 @@
     "description": "Selected stock quote; click for watchlists and charts",
     "category": "Info",
     "allowMultiple": false,
-    "defaultSection": "center"
+    "defaultSection": "centerEnd"
   }
 }
