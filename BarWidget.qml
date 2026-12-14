@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // Compact bar entry: the selected ticker's last price and day change. The
@@ -18,7 +19,7 @@ BarWidget {
   readonly property bool quoteDown: panel ? panel.barDown : false
   readonly property bool quoteUp: panel ? panel.barUp : false
   readonly property color upColor: panel ? panel.upColor : "#5fbf6f"
-  readonly property color downColor: panel ? panel.downColor : (bar ? bar.urgent : Color.urgent)
+  readonly property color downColor: panel ? panel.downColor : (bar ? bar.urgent : Commons.Color.urgent)
 
   function injectPanel() {
     var target = panelLoader.item
